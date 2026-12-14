@@ -49,19 +49,19 @@ Comece pelo canvas Database Explorer existente no projeto. Usar um exemplo funci
 4. Crie uma sessão em uma **new working tree** baseada na `main` atualizada e selecione o modo **Interactive**.
 5. Peça ao Copilot que prepare o banco de dados local, se necessário, e abra o canvas existente sem alterá-lo:
 
-      ```plaintext
-            Set up the local database if needed, then open the repository's Database Explorer canvas. Do not change any files.
-      ```
+   ```plaintext
+   Se necessário, configure o banco de dados local e abra o canvas Database Explorer do repositório. Não altere nenhum arquivo.
+   ```
 
 6. No Database Explorer, navegue pelas tabelas disponíveis e selecione `games`.
 7. Execute uma consulta somente leitura que mostre cinco jogos com as melhores avaliações:
 
-      ```sql
-            SELECT title, star_rating
-            FROM games
-            ORDER BY star_rating DESC
-            LIMIT 5;
-      ```
+   ```sql
+   SELECT title, star_rating
+   FROM games
+   ORDER BY star_rating DESC
+   LIMIT 5;
+   ```
 
 8. Confirme que os resultados contêm no máximo cinco jogos em ordem decrescente de avaliação.
 9. Abra **Files** e examine `.github/extensions/database-explorer/extension.mjs`. Observe como o canvas é armazenado com o projeto e restringe as consultas a instruções `SELECT` e `WITH` somente leitura.
@@ -74,9 +74,9 @@ Agora, crie outro tipo de superfície compartilhada. Salvar o canvas de triagem 
 1. Na mesma sessão, digite `/create-canvas` e descreva o canvas que deseja criar:
 
    ```plaintext
-   Create a Kanban triage canvas for this repo's open issues and save it under .github/extensions/. Highlight the three issues you'd prioritize and explain why, with the rest below. Include summaries and links.
+   Crie um canvas Kanban para fazer a triagem das issues abertas deste repositório e salve-o em .github/extensions/. Destaque as três issues que você priorizaria e explique o motivo; coloque as demais abaixo. Inclua resumos e links.
 
-   Give each card an "Add to current context" action that adds the issue details without starting work or changing the issue. Make it keyboard-accessible and open it so I can try it.
+   Adicione a cada card uma ação "Add to current context" que inclua os detalhes da issue no contexto atual sem iniciar o trabalho nem alterar a issue. Torne a ação acessível pelo teclado e abra o canvas para que eu possa testá-lo.
    ```
 
 O Copilot cria a extensão de canvas em `.github/extensions` e abre a superfície compartilhada no painel direito do aplicativo. A extensão gerada é conteúdo executável do repositório, não apenas um artefato visual, então você examinará seus arquivos e seu comportamento em seguida.
